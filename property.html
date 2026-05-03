@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Property Detail – StayEasy</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo"><i class="fa-solid fa-house"></i> StayEasy</a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="listings.html" class="active">Listings</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="listings.html" class="btn btn-outline">List Your Property</a>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="property-detail" id="property-detail">
+    <!-- Dynamically injected -->
+  </div>
+
+  <!-- BOOKING MODAL -->
+  <div class="modal-overlay hidden" id="booking-modal">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal()" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      <h2><i class="fa-regular fa-calendar-check"></i> Book This Property</h2>
+      <form class="booking-form" id="booking-form" onsubmit="submitBooking(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="b-name">Full Name</label>
+            <input type="text" id="b-name" placeholder="John Doe" required />
+          </div>
+          <div class="form-group">
+            <label for="b-email">Email Address</label>
+            <input type="email" id="b-email" placeholder="john@example.com" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="b-checkin">Check-in Date</label>
+            <input type="date" id="b-checkin" required />
+          </div>
+          <div class="form-group">
+            <label for="b-checkout">Check-out Date</label>
+            <input type="date" id="b-checkout" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="b-guests">Number of Guests</label>
+            <select id="b-guests" required>
+              <option value="">Select guests</option>
+              <option value="1">1 Guest</option>
+              <option value="2">2 Guests</option>
+              <option value="3">3 Guests</option>
+              <option value="4">4 Guests</option>
+              <option value="5">5+ Guests</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="b-phone">Phone Number</label>
+            <input type="tel" id="b-phone" placeholder="+1 234 567 890" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="b-notes">Special Requests</label>
+          <textarea id="b-notes" placeholder="Any special requests or notes..." rows="3"></textarea>
+        </div>
+        <div class="booking-summary" id="booking-summary"></div>
+        <button type="submit" class="btn btn-primary btn-full">
+          <i class="fa-solid fa-lock"></i> Confirm Booking
+        </button>
+        <p class="booking-note"><i class="fa-solid fa-shield-halved"></i> Secure booking. No credit card charged yet.</p>
+      </form>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo"><i class="fa-solid fa-house"></i> StayEasy</a>
+          <p>Your trusted platform for daily house rentals.</p>
+          <div class="social-links">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="listings.html">All Listings</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 StayEasy. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/property.js"></script>
+</body>
+</html>

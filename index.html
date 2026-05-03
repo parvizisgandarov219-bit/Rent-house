@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StayEasy – Daily House Rentals</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <i class="fa-solid fa-house"></i> StayEasy
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="listings.html">Listings</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="listings.html" class="btn btn-outline">List Your Property</a>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1>Find Your Perfect<br /><span>Daily Rental Home</span></h1>
+      <p>Discover comfortable houses for short stays. No long-term commitment required.</p>
+
+      <div class="search-box">
+        <div class="search-field">
+          <i class="fa-solid fa-location-dot"></i>
+          <input type="text" id="location-input" placeholder="Where are you going?" />
+        </div>
+        <div class="search-field">
+          <i class="fa-regular fa-calendar"></i>
+          <input type="date" id="checkin-input" />
+        </div>
+        <div class="search-field">
+          <i class="fa-regular fa-calendar-check"></i>
+          <input type="date" id="checkout-input" />
+        </div>
+        <div class="search-field">
+          <i class="fa-solid fa-user-group"></i>
+          <select id="guests-input">
+            <option value="">Guests</option>
+            <option value="1">1 Guest</option>
+            <option value="2">2 Guests</option>
+            <option value="3">3 Guests</option>
+            <option value="4">4+ Guests</option>
+          </select>
+        </div>
+        <button class="btn btn-primary search-btn" onclick="searchProperties()">
+          <i class="fa-solid fa-magnifying-glass"></i> Search
+        </button>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat"><strong>2,400+</strong><span>Properties</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><strong>150+</strong><span>Cities</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><strong>98%</strong><span>Happy Guests</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="categories section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Browse by Type</h2>
+        <p>Whatever your style, we have the right place for you</p>
+      </div>
+      <div class="category-grid">
+        <a href="listings.html?type=villa" class="category-card">
+          <div class="category-icon"><i class="fa-solid fa-umbrella-beach"></i></div>
+          <h3>Villas</h3>
+          <span>320 properties</span>
+        </a>
+        <a href="listings.html?type=apartment" class="category-card">
+          <div class="category-icon"><i class="fa-solid fa-building"></i></div>
+          <h3>Apartments</h3>
+          <span>740 properties</span>
+        </a>
+        <a href="listings.html?type=cottage" class="category-card">
+          <div class="category-icon"><i class="fa-solid fa-tree"></i></div>
+          <h3>Cottages</h3>
+          <span>210 properties</span>
+        </a>
+        <a href="listings.html?type=studio" class="category-card">
+          <div class="category-icon"><i class="fa-solid fa-door-open"></i></div>
+          <h3>Studios</h3>
+          <span>580 properties</span>
+        </a>
+        <a href="listings.html?type=farmhouse" class="category-card">
+          <div class="category-icon"><i class="fa-solid fa-tractor"></i></div>
+          <h3>Farmhouses</h3>
+          <span>95 properties</span>
+        </a>
+        <a href="listings.html?type=penthouse" class="category-card">
+          <div class="category-icon"><i class="fa-solid fa-star"></i></div>
+          <h3>Penthouses</h3>
+          <span>145 properties</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED LISTINGS -->
+  <section class="featured section bg-light">
+    <div class="container">
+      <div class="section-header">
+        <h2>Featured Properties</h2>
+        <p>Hand-picked homes loved by our guests</p>
+      </div>
+      <div class="properties-grid" id="featured-grid"></div>
+      <div class="text-center mt-40">
+        <a href="listings.html" class="btn btn-primary btn-lg">View All Listings</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how-it-works section">
+    <div class="container">
+      <div class="section-header">
+        <h2>How It Works</h2>
+        <p>Book your dream stay in three easy steps</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step">
+          <div class="step-number">01</div>
+          <div class="step-icon"><i class="fa-solid fa-magnifying-glass-location"></i></div>
+          <h3>Search</h3>
+          <p>Enter your destination, dates, and number of guests to find the perfect property.</p>
+        </div>
+        <div class="step-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+        <div class="step">
+          <div class="step-number">02</div>
+          <div class="step-icon"><i class="fa-solid fa-calendar-days"></i></div>
+          <h3>Book</h3>
+          <p>Choose your dates, review the details, and confirm your reservation securely online.</p>
+        </div>
+        <div class="step-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+        <div class="step">
+          <div class="step-number">03</div>
+          <div class="step-icon"><i class="fa-solid fa-key"></i></div>
+          <h3>Stay</h3>
+          <p>Receive your check-in details and enjoy your comfortable daily rental home.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials section bg-light">
+    <div class="container">
+      <div class="section-header">
+        <h2>What Our Guests Say</h2>
+        <p>Real experiences from real travelers</p>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+          <p>"Absolutely amazing experience! The house was spotless and had everything we needed. Will definitely book again through StayEasy."</p>
+          <div class="testimonial-author">
+            <div class="avatar" style="background:#6c63ff">S</div>
+            <div>
+              <strong>Sarah Mitchell</strong>
+              <span>New York, USA</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+          <p>"The booking process was incredibly smooth. The property matched the photos exactly and our host was very responsive."</p>
+          <div class="testimonial-author">
+            <div class="avatar" style="background:#ff6584">J</div>
+            <div>
+              <strong>James Thornton</strong>
+              <span>London, UK</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div>
+          <p>"Great value for money. StayEasy gave us access to properties we wouldn't have found anywhere else. Highly recommended!"</p>
+          <div class="testimonial-author">
+            <div class="avatar" style="background:#43b89c">A</div>
+            <div>
+              <strong>Aiko Tanaka</strong>
+              <span>Tokyo, Japan</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <section class="cta-banner">
+    <div class="cta-overlay"></div>
+    <div class="cta-content">
+      <h2>Own a Property? List It With Us</h2>
+      <p>Earn extra income by renting your home to verified guests. Simple setup, secure payments.</p>
+      <a href="contact.html" class="btn btn-white btn-lg">Get Started Today</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo"><i class="fa-solid fa-house"></i> StayEasy</a>
+          <p>Your trusted platform for daily house rentals. Comfortable stays, every time.</p>
+          <div class="social-links">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="listings.html">All Listings</a></li>
+            <li><a href="listings.html?type=villa">Villas</a></li>
+            <li><a href="listings.html?type=apartment">Apartments</a></li>
+            <li><a href="listings.html?type=cottage">Cottages</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Press</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="#">Help Center</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Cookie Policy</a></li>
+          </ul>
+        </div>
+        <div class="footer-newsletter">
+          <h4>Newsletter</h4>
+          <p>Get exclusive deals and travel tips.</p>
+          <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+            <input type="email" placeholder="Enter your email" required />
+            <button type="submit" class="btn btn-primary">Subscribe</button>
+          </form>
+          <p class="newsletter-msg" id="newsletter-msg"></p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 StayEasy. All rights reserved.</p>
+        <p>Made with <i class="fa-solid fa-heart" style="color:#ff6584"></i> for travelers worldwide</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

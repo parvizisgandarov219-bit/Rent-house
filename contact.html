@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact – StayEasy</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo"><i class="fa-solid fa-house"></i> StayEasy</a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="listings.html">Listings</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="listings.html" class="btn btn-outline">List Your Property</a>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <div class="page-header-overlay"></div>
+    <div class="container">
+      <h1>Contact Us</h1>
+      <p>We'd love to hear from you</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="contact-layout">
+
+        <!-- INFO CARDS -->
+        <div class="contact-info">
+          <h2>Get in Touch</h2>
+          <p>Have a question, feedback, or want to list your property? Our team is ready to help you 24/7.</p>
+
+          <div class="contact-cards">
+            <div class="contact-card">
+              <div class="contact-card-icon"><i class="fa-solid fa-phone"></i></div>
+              <div>
+                <h4>Phone</h4>
+                <p>+1 (800) 555-STAY</p>
+                <span>Mon – Sun, 8am – 10pm</span>
+              </div>
+            </div>
+            <div class="contact-card">
+              <div class="contact-card-icon"><i class="fa-solid fa-envelope"></i></div>
+              <div>
+                <h4>Email</h4>
+                <p>hello@stayeasy.com</p>
+                <span>We reply within 2 hours</span>
+              </div>
+            </div>
+            <div class="contact-card">
+              <div class="contact-card-icon"><i class="fa-solid fa-location-dot"></i></div>
+              <div>
+                <h4>Office</h4>
+                <p>123 Rental Avenue</p>
+                <span>San Francisco, CA 94105</span>
+              </div>
+            </div>
+            <div class="contact-card">
+              <div class="contact-card-icon"><i class="fa-brands fa-whatsapp"></i></div>
+              <div>
+                <h4>WhatsApp</h4>
+                <p>+1 (800) 555-EASY</p>
+                <span>Quick support available</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-section">
+            <h3>Frequently Asked Questions</h3>
+            <div class="faq-list" id="faq-list">
+              <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                  How do I cancel a booking? <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                  <p>You can cancel your booking from your account dashboard up to 48 hours before check-in for a full refund. Cancellations within 48 hours may be subject to our cancellation policy.</p>
+                </div>
+              </div>
+              <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                  Is my payment secure? <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                  <p>Yes. All payments are processed through our PCI-compliant payment gateway. We never store your card details and all transactions are encrypted with 256-bit SSL.</p>
+                </div>
+              </div>
+              <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                  How do I list my property? <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                  <p>Simply fill out the contact form or email us at hosts@stayeasy.com. Our team will guide you through the listing process, property verification, and pricing setup.</p>
+                </div>
+              </div>
+              <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                  What if something goes wrong during my stay? <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                  <p>Our guest support team is available 24/7. Call or WhatsApp us and we'll resolve any issue immediately, including emergency accommodation if needed.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CONTACT FORM -->
+        <div class="contact-form-wrapper">
+          <div class="contact-form-card">
+            <h2>Send Us a Message</h2>
+            <form id="contact-form" onsubmit="submitContact(event)">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="c-name">Full Name *</label>
+                  <input type="text" id="c-name" placeholder="John Doe" required />
+                </div>
+                <div class="form-group">
+                  <label for="c-email">Email Address *</label>
+                  <input type="email" id="c-email" placeholder="john@example.com" required />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="c-phone">Phone Number</label>
+                <input type="tel" id="c-phone" placeholder="+1 234 567 890" />
+              </div>
+              <div class="form-group">
+                <label for="c-subject">Subject *</label>
+                <select id="c-subject" required>
+                  <option value="">Select a topic</option>
+                  <option value="booking">Booking Help</option>
+                  <option value="listing">List My Property</option>
+                  <option value="support">Guest Support</option>
+                  <option value="billing">Billing Question</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="c-message">Message *</label>
+                <textarea id="c-message" rows="5" placeholder="Tell us how we can help you..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary btn-full" id="contact-submit">
+                <i class="fa-solid fa-paper-plane"></i> Send Message
+              </button>
+              <div id="contact-success" class="form-success hidden">
+                <i class="fa-solid fa-circle-check"></i>
+                <strong>Message sent!</strong> We'll get back to you within 2 hours.
+              </div>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo"><i class="fa-solid fa-house"></i> StayEasy</a>
+          <p>Your trusted platform for daily house rentals.</p>
+          <div class="social-links">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="listings.html">All Listings</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 StayEasy. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/contact.js"></script>
+</body>
+</html>
