@@ -144,7 +144,6 @@ const properties = [
     bedrooms: 3,
     bathrooms: 3,
     sqft: 2600,
-    sqft: 2600,
     badge: "Popular",
     description: "Luxurious desert villa with a private pool, outdoor spa, and breathtaking Sonoran Desert views. Features floor-to-ceiling windows, a gourmet kitchen, and a private fire pit. Ideal for wellness retreats.",
     amenities: ["WiFi", "Pool", "Spa", "Air Conditioning", "Desert View", "Fire Pit", "Gourmet Kitchen", "Parking", "Outdoor Dining", "Smart Home"],

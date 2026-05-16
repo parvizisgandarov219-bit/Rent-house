@@ -60,7 +60,7 @@ function loadProperty() {
 
         <div class="property-gallery">
           <div class="gallery-main">
-            <div class="gallery-img" style="background:${gradient}"></div>
+            <div class="gallery-img" style="${prop.image ? `background:url('${prop.image}') center/cover` : `background:${gradient}`}"></div>
           </div>
           <div class="gallery-img" style="background:linear-gradient(225deg,${prop.colors[1]},${prop.colors[0]})"></div>
           <div class="gallery-img" style="background:linear-gradient(315deg,${prop.colors[0]},${prop.colors[1]})"></div>
@@ -162,8 +162,19 @@ function loadProperty() {
   `;
 
   const today = new Date().toISOString().split('T')[0];
-  document.getElementById('w-checkin').min = today;
-  document.getElementById('w-checkout').min = today;
+  const wCheckin  = document.getElementById('w-checkin');
+  const wCheckout = document.getElementById('w-checkout');
+  wCheckin.min  = today;
+  wCheckout.min = today;
+
+  // Enforce checkout > checkin
+  wCheckin.addEventListener('change', function () {
+    const next = new Date(this.value);
+    next.setDate(next.getDate() + 1);
+    wCheckout.min = next.toISOString().split('T')[0];
+    if (wCheckout.value && wCheckout.value <= this.value) wCheckout.value = '';
+    updateWidgetTotal();
+  });
 }
 
 function updateWidgetTotal() {
@@ -206,8 +217,19 @@ function openBookingModal() {
   document.getElementById('b-email').value = user.email || '';
 
   const today = new Date().toISOString().split('T')[0];
-  document.getElementById('b-checkin').min  = today;
-  document.getElementById('b-checkout').min = today;
+  const bCheckin  = document.getElementById('b-checkin');
+  const bCheckout = document.getElementById('b-checkout');
+  bCheckin.min  = today;
+  bCheckout.min = checkin || today;
+
+  // Enforce checkout > checkin in modal
+  bCheckin.onchange = function () {
+    const next = new Date(this.value);
+    next.setDate(next.getDate() + 1);
+    bCheckout.min = next.toISOString().split('T')[0];
+    if (bCheckout.value && bCheckout.value <= this.value) bCheckout.value = '';
+    updateBookingSummary();
+  };
 
   updateBookingSummary();
   document.body.style.overflow = 'hidden';

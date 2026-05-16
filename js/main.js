@@ -88,11 +88,12 @@ function renderFeatured() {
 // Property card HTML
 function renderPropertyCard(p) {
   const gradient = getPropertyGradient(p);
+  const bgStyle  = p.image ? `background:url('${p.image}') center/cover` : `background:${gradient}`;
   const badgeHtml = p.badge ? `<div class="property-badge ${p.badge === 'Featured' ? 'featured' : ''}">${p.badge}</div>` : '';
   return `
     <div class="property-card" onclick="window.location='property.html?id=${p.id}'">
       <div class="property-img">
-        <div class="property-img-bg" style="background:${gradient}"></div>
+        <div class="property-img-bg" style="${bgStyle}"></div>
         ${badgeHtml}
         <button class="property-wishlist" onclick="toggleWishlist(event, ${p.id})" aria-label="Save to wishlist">
           <i class="fa-${isWishlisted(p.id) ? 'solid' : 'regular'} fa-heart"></i>

@@ -337,6 +337,7 @@ function openEditProp(id) {
   document.getElementById('pf-badge').value    = prop.badge || '';
   document.getElementById('pf-featured').value = prop.featured ? 'true' : 'false';
   document.getElementById('pf-desc').value     = prop.description;
+  document.getElementById('pf-image').value    = prop.image || '';
   document.getElementById('pf-amenities').value = (prop.amenities || []).join(', ');
   document.getElementById('prop-modal').classList.remove('hidden');
   document.body.style.overflow = 'hidden';
@@ -362,6 +363,7 @@ function savePropForm(e) {
     badge:       document.getElementById('pf-badge').value || null,
     featured:    document.getElementById('pf-featured').value === 'true',
     description: document.getElementById('pf-desc').value.trim(),
+    image:       document.getElementById('pf-image').value.trim() || null,
     amenities:   document.getElementById('pf-amenities').value.split(',').map(a => a.trim()).filter(Boolean),
     rating:      existing?.rating  || 4.5,
     reviews:     existing?.reviews || 0,

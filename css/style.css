@@ -658,6 +658,18 @@ input, select, textarea, button { font-family: inherit; }
 .badge-paid      { background: #d1fae5; color: #065f46; }
 
 /* ==========================================
+   SHARED TAB BUTTONS (used on auth + my-bookings)
+   ========================================== */
+.dash-tab-btn {
+  padding: 9px 18px; border-radius: var(--radius-sm);
+  border: none; background: none; cursor: pointer;
+  font-size: 0.88rem; font-weight: 600; color: var(--text-light);
+  transition: var(--transition); display: inline-flex; align-items: center; gap: 7px;
+}
+.dash-tab-btn.active { background: var(--primary); color: var(--white); }
+.dash-tab-btn:hover:not(.active) { background: var(--border); color: var(--dark); }
+
+/* ==========================================
    AUTH PAGE
    ========================================== */
 .auth-page {

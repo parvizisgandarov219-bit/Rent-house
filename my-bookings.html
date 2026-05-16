@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Bookings – StayEasy</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <nav class="navbar scrolled" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo" style="color:var(--dark)">
+        <i class="fa-solid fa-house" style="color:var(--primary)"></i> StayEasy
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="listings.html">Listings</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <div class="page-header-overlay"></div>
+    <div class="container">
+      <h1><i class="fa-solid fa-calendar-check" style="font-size:1.8rem;margin-right:12px"></i>My Bookings</h1>
+      <p>Track and manage your reservations</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container" style="max-width:900px">
+
+      <!-- STATS ROW -->
+      <div id="booking-stats" style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:32px"></div>
+
+      <!-- FILTER TABS -->
+      <div class="booking-filter-tabs" id="booking-tabs" style="display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap"></div>
+
+      <!-- BOOKINGS LIST -->
+      <div id="bookings-list"></div>
+
+    </div>
+  </section>
+
+  <!-- CANCEL CONFIRM MODAL -->
+  <div class="modal-overlay hidden" id="cancel-modal">
+    <div class="modal" style="max-width:380px;text-align:center;padding:40px 32px">
+      <div style="font-size:2.5rem;margin-bottom:14px">⚠️</div>
+      <h3 style="color:var(--dark);margin-bottom:8px">Cancel Booking?</h3>
+      <p style="color:var(--text-light);font-size:0.9rem;margin-bottom:8px" id="cancel-detail"></p>
+      <p style="color:#b91c1c;font-size:0.82rem;margin-bottom:24px">This action cannot be undone.</p>
+      <div style="display:flex;gap:12px;justify-content:center">
+        <button class="btn btn-outline" onclick="document.getElementById('cancel-modal').classList.add('hidden');document.body.style.overflow=''">Keep It</button>
+        <button class="btn" style="background:#dc2626;color:white;border:none" id="cancel-confirm-btn">Cancel Booking</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo"><i class="fa-solid fa-house"></i> StayEasy</a>
+          <p>Your trusted platform for daily house rentals.</p>
+          <div class="social-links">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="listings.html">All Listings</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Account</h4>
+          <ul>
+            <li><a href="my-bookings.html">My Bookings</a></li>
+            <li><a href="login.html">Sign In</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 StayEasy. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    let _activeFilter = 'all';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const user = getCurrentUser();
+      if (!user) {
+        window.location.href = 'login.html?redirect=my-bookings.html';
+        return;
+      }
+      renderPage(user);
+    });
+
+    function renderPage(user) {
+      const all = getBookings().filter(b => b.userId === user.id);
+      renderStats(all);
+      renderTabs(all);
+      renderList(all, _activeFilter);
+    }
+
+    function renderStats(bookings) {
+      const pending   = bookings.filter(b => b.status === 'pending').length;
+      const confirmed = bookings.filter(b => b.status === 'confirmed').length;
+      const spent     = bookings.filter(b => b.status !== 'cancelled').reduce((s, b) => s + (b.total || 0), 0);
+
+      document.getElementById('booking-stats').innerHTML = `
+        <div class="stat-card">
+          <div class="stat-icon-box blue"><i class="fa-solid fa-calendar-check"></i></div>
+          <div><div class="stat-value">${bookings.length}</div><div class="stat-label">Total Bookings</div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon-box orange"><i class="fa-solid fa-clock"></i></div>
+          <div><div class="stat-value">${pending}</div><div class="stat-label">Pending</div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon-box green"><i class="fa-solid fa-dollar-sign"></i></div>
+          <div><div class="stat-value">$${spent.toLocaleString()}</div><div class="stat-label">Total Spent</div></div>
+        </div>
+      `;
+    }
+
+    function renderTabs(bookings) {
+      const counts = {
+        all:       bookings.length,
+        pending:   bookings.filter(b => b.status === 'pending').length,
+        confirmed: bookings.filter(b => b.status === 'confirmed').length,
+        cancelled: bookings.filter(b => b.status === 'cancelled').length
+      };
+      const tabs = [
+        { key: 'all',       label: 'All',       icon: 'fa-list' },
+        { key: 'pending',   label: 'Pending',   icon: 'fa-clock' },
+        { key: 'confirmed', label: 'Confirmed', icon: 'fa-circle-check' },
+        { key: 'cancelled', label: 'Cancelled', icon: 'fa-circle-xmark' }
+      ];
+      document.getElementById('booking-tabs').innerHTML = tabs.map(t => `
+        <button class="dash-tab-btn ${_activeFilter === t.key ? 'active' : ''}"
+                onclick="setFilter('${t.key}')">
+          <i class="fa-solid ${t.icon}"></i> ${t.label}
+          <span style="background:rgba(255,255,255,0.25);border-radius:20px;padding:1px 7px;font-size:0.8rem">${counts[t.key]}</span>
+        </button>
+      `).join('');
+    }
+
+    function setFilter(key) {
+      _activeFilter = key;
+      const user = getCurrentUser();
+      const all  = getBookings().filter(b => b.userId === user.id);
+      renderTabs(all);
+      renderList(all, key);
+    }
+
+    function renderList(all, filter) {
+      const list = filter === 'all' ? all : all.filter(b => b.status === filter);
+      const el   = document.getElementById('bookings-list');
+
+      if (list.length === 0) {
+        el.innerHTML = `
+          <div style="text-align:center;padding:72px 20px;color:var(--text-light)">
+            <i class="fa-solid fa-calendar-xmark" style="font-size:3.5rem;color:var(--border);display:block;margin-bottom:20px"></i>
+            <h3 style="color:var(--dark);font-size:1.2rem;margin-bottom:8px">No bookings found</h3>
+            <p style="margin-bottom:24px">
+              ${filter === 'all' ? "You haven't made any bookings yet." : `No ${filter} bookings.`}
+            </p>
+            <a href="listings.html" class="btn btn-primary"><i class="fa-solid fa-magnifying-glass"></i> Browse Properties</a>
+          </div>`;
+        return;
+      }
+
+      const sorted = [...list].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+      el.innerHTML = sorted.map(b => renderBookingCard(b)).join('');
+    }
+
+    function renderBookingCard(b) {
+      const prop     = getStoredPropertyById(b.propertyId);
+      const gradient = prop ? getPropertyGradient(prop) : 'linear-gradient(135deg, #6c63ff, #a29bfe)';
+      const imgStyle = prop?.image
+        ? `background: url('${prop.image}') center/cover`
+        : `background: ${gradient}`;
+
+      const fmtDate = d => d ? new Date(d).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '—';
+      const statusColor = { pending: '#92400e', confirmed: '#065f46', cancelled: '#991b1b' };
+      const statusBg    = { pending: '#fef3c7', confirmed: '#d1fae5', cancelled: '#fee2e2' };
+      const statusIcon  = { pending: 'fa-clock', confirmed: 'fa-circle-check', cancelled: 'fa-circle-xmark' };
+      const isPending   = b.status === 'pending';
+      const isFuture    = b.checkin && new Date(b.checkin) > new Date();
+
+      return `
+        <div class="booking-card" style="background:white;border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;margin-bottom:20px;display:grid;grid-template-columns:200px 1fr;transition:var(--transition)" onmouseover="this.style.boxShadow='var(--shadow-hover)'" onmouseout="this.style.boxShadow='var(--shadow)'">
+          <div style="${imgStyle};min-height:160px;position:relative">
+            <div style="position:absolute;top:10px;left:10px">
+              <span style="background:${statusBg[b.status]};color:${statusColor[b.status]};padding:4px 10px;border-radius:20px;font-size:0.75rem;font-weight:700;display:flex;align-items:center;gap:5px">
+                <i class="fa-solid ${statusIcon[b.status]}"></i> ${b.status.charAt(0).toUpperCase() + b.status.slice(1)}
+              </span>
+            </div>
+          </div>
+          <div style="padding:20px 24px;display:flex;flex-direction:column;justify-content:space-between">
+            <div>
+              <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:8px;flex-wrap:wrap">
+                <div>
+                  <h3 style="font-size:1.05rem;font-weight:700;color:var(--dark);margin-bottom:4px">${prop ? prop.title : 'Property #' + b.propertyId}</h3>
+                  ${prop ? `<div style="font-size:0.85rem;color:var(--text-light)"><i class="fa-solid fa-location-dot" style="color:var(--primary)"></i> ${prop.location}</div>` : ''}
+                </div>
+                <div style="text-align:right;flex-shrink:0">
+                  <div style="font-size:1.3rem;font-weight:800;color:var(--dark)">$${(b.total || 0).toLocaleString()}</div>
+                  <div style="font-size:0.78rem;color:var(--text-light)">${b.nights || '?'} night${b.nights !== 1 ? 's' : ''}</div>
+                </div>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:16px;font-size:0.85rem;color:var(--text-light);margin-bottom:12px">
+                <span><i class="fa-regular fa-calendar" style="color:var(--primary)"></i> Check-in: <strong style="color:var(--dark)">${fmtDate(b.checkin)}</strong></span>
+                <span><i class="fa-regular fa-calendar-check" style="color:var(--primary)"></i> Check-out: <strong style="color:var(--dark)">${fmtDate(b.checkout)}</strong></span>
+                <span><i class="fa-solid fa-user" style="color:var(--primary)"></i> ${b.guests} guest${b.guests !== 1 ? 's' : ''}</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+                <span style="font-size:0.78rem;color:var(--text-light);font-family:monospace;background:var(--bg-light);padding:3px 8px;border-radius:4px">${b.id}</span>
+                <span style="font-size:0.82rem;display:flex;align-items:center;gap:4px;${b.paymentStatus === 'paid' ? 'color:#065f46' : 'color:#92400e'}">
+                  <i class="fa-solid ${b.paymentStatus === 'paid' ? 'fa-circle-check' : 'fa-credit-card'}"></i>
+                  Payment: ${b.paymentStatus === 'paid' ? 'Paid' : 'Pending'}
+                </span>
+              </div>
+            </div>
+            <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap">
+              ${prop ? `<a href="property.html?id=${prop.id}" class="btn btn-outline" style="padding:8px 16px;font-size:0.85rem"><i class="fa-solid fa-eye"></i> View Property</a>` : ''}
+              ${isPending && isFuture ? `
+                <button class="btn" style="padding:8px 16px;font-size:0.85rem;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca" onclick="confirmCancel('${b.id}', '${(prop?.title || 'this property').replace(/'/g,"\\'")}', '${fmtDate(b.checkin)}')">
+                  <i class="fa-solid fa-circle-xmark"></i> Cancel
+                </button>
+              ` : ''}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function confirmCancel(bookingId, propName, checkin) {
+      document.getElementById('cancel-detail').textContent = `"${propName}" · Check-in ${checkin}`;
+      document.getElementById('cancel-confirm-btn').onclick = () => {
+        updateBookingStatus(bookingId, 'cancelled');
+        document.getElementById('cancel-modal').classList.add('hidden');
+        document.body.style.overflow = '';
+        const user = getCurrentUser();
+        renderPage(user);
+        showToast('Booking cancelled.', 'error');
+      };
+      document.getElementById('cancel-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    document.getElementById('cancel-modal').addEventListener('click', e => {
+      if (e.target === e.currentTarget) {
+        e.currentTarget.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+    });
+
+    // Add "My Bookings" to the booking cards on mobile
+    const style = document.createElement('style');
+    style.textContent = `
+      .dash-tab-btn { display:inline-flex; }
+      @media(max-width:600px) {
+        .booking-card { grid-template-columns:1fr !important; }
+        .booking-card > div:first-child { min-height:140px !important; }
+        #booking-stats { grid-template-columns:1fr !important; }
+      }
+    `;
+    document.head.appendChild(style);
+  </script>
+</body>
+</html>

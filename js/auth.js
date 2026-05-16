@@ -137,7 +137,7 @@ function _renderNav() {
     wrap.innerHTML = `
       ${user.isAdmin
         ? `<a href="dashboard.html" class="btn-ghost-sm"><i class="fa-solid fa-gauge"></i> Dashboard</a>`
-        : ''}
+        : `<a href="my-bookings.html" class="btn-ghost-sm"><i class="fa-solid fa-calendar-check"></i> My Bookings</a>`}
       <div class="nav-user-btn" id="nav-user-btn">
         <div class="nav-avatar">${user.name[0].toUpperCase()}</div>
         <span>${user.name.split(' ')[0]}</span>
@@ -148,7 +148,9 @@ function _renderNav() {
           <strong>${user.name}</strong>
           <span>${user.email}</span>
         </div>
-        ${user.isAdmin ? `<a href="dashboard.html"><i class="fa-solid fa-gauge"></i> Admin Dashboard</a>` : ''}
+        ${user.isAdmin
+          ? `<a href="dashboard.html"><i class="fa-solid fa-gauge"></i> Admin Dashboard</a>`
+          : `<a href="my-bookings.html"><i class="fa-solid fa-calendar-check"></i> My Bookings</a>`}
         <a href="javascript:void(0)" onclick="authLogout()"><i class="fa-solid fa-right-from-bracket"></i> Sign Out</a>
       </div>
     `;
