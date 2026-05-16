@@ -79,9 +79,9 @@ function showToast(message, type = 'success') {
 // Render featured properties on home page
 function renderFeatured() {
   const grid = document.getElementById('featured-grid');
-  if (!grid || typeof properties === 'undefined') return;
-
-  const featured = properties.filter(p => p.featured).slice(0, 6);
+  if (!grid) return;
+  const all = typeof getStoredProperties === 'function' ? getStoredProperties() : (properties || []);
+  const featured = all.filter(p => p.featured).slice(0, 6);
   grid.innerHTML = featured.map(p => renderPropertyCard(p)).join('');
 }
 

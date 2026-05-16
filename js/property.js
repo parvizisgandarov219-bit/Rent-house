@@ -4,10 +4,12 @@ function loadProperty() {
   const params = new URLSearchParams(window.location.search);
   const id = params.get('id');
   const container = document.getElementById('property-detail');
-
   if (!id || !container) return;
 
-  const prop = getPropertyById(id);
+  const prop = typeof getStoredPropertyById === 'function'
+    ? getStoredPropertyById(id)
+    : getPropertyById(id);
+
   if (!prop) {
     container.innerHTML = '<div class="container section"><h2>Property not found.</h2><a href="listings.html" class="btn btn-primary">Browse Listings</a></div>';
     return;
@@ -32,15 +34,14 @@ function loadProperty() {
     'BBQ': 'fa-fire', 'Bocce Ball': 'fa-circle', 'Fire Pit': 'fa-fire',
     'Outdoor Kitchen': 'fa-utensils', 'Bike Storage': 'fa-bicycle',
     'Spa': 'fa-spa', 'Desert View': 'fa-sun', 'Lake Access': 'fa-water',
-    'Hot Tub': 'fa-hot-tub-person', 'Kayaks': 'fa-water', 'Historic Architecture': 'fa-landmark',
+    'Kayaks': 'fa-water', 'Historic Architecture': 'fa-landmark',
     'Heating': 'fa-temperature-high', 'Plunge Pool': 'fa-person-swimming',
-    'Hammocks': 'fa-hammock', 'Outdoor Shower': 'fa-shower', 'Bikes': 'fa-bicycle',
-    'Ski Access': 'fa-person-skiing', 'Steam Room': 'fa-steam', 'Ski Storage': 'fa-person-skiing',
-    'Mountain View': 'fa-mountain', 'Entertainment System': 'fa-music',
-    'Gourmet Kitchen': 'fa-utensils', 'Outdoor Dining': 'fa-chair'
+    'Hammocks': 'fa-circle', 'Outdoor Shower': 'fa-shower', 'Bikes': 'fa-bicycle',
+    'Ski Access': 'fa-person-skiing', 'Steam Room': 'fa-droplet', 'Ski Storage': 'fa-person-skiing',
+    'Entertainment System': 'fa-music', 'Gourmet Kitchen': 'fa-utensils', 'Outdoor Dining': 'fa-chair'
   };
 
-  const amenitiesHtml = prop.amenities.map(a => `
+  const amenitiesHtml = (prop.amenities || []).map(a => `
     <div class="amenity-item">
       <i class="fa-solid ${amenityIcons[a] || 'fa-check'}"></i> ${a}
     </div>
@@ -77,7 +78,7 @@ function loadProperty() {
               <span><i class="fa-solid fa-user"></i>${prop.guests} guests max</span>
               <span><i class="fa-solid fa-bed"></i>${prop.bedrooms} bedrooms</span>
               <span><i class="fa-solid fa-bath"></i>${prop.bathrooms} bathrooms</span>
-              <span><i class="fa-solid fa-vector-square"></i>${prop.sqft.toLocaleString()} sq ft</span>
+              <span><i class="fa-solid fa-vector-square"></i>${(prop.sqft || 0).toLocaleString()} sq ft</span>
             </div>
 
             <div class="detail-section">
@@ -93,13 +94,13 @@ function loadProperty() {
             <div class="detail-section">
               <h3>Your Host</h3>
               <div class="host-card">
-                <div class="host-avatar" style="background:${prop.host.color}">${prop.host.name[0]}</div>
+                <div class="host-avatar" style="background:${prop.host?.color || '#6c63ff'}">${(prop.host?.name || 'H')[0]}</div>
                 <div class="host-info">
-                  <h4>${prop.host.name}</h4>
-                  <p>Hosting on StayEasy since ${prop.host.since}</p>
+                  <h4>${prop.host?.name || 'StayEasy Host'}</h4>
+                  <p>Hosting on StayEasy since ${prop.host?.since || '2024'}</p>
                   <div class="host-stats">
-                    <span><i class="fa-solid fa-star"></i> ${prop.host.rating} rating</span>
-                    <span><i class="fa-solid fa-calendar-check"></i> ${prop.host.stays}+ stays hosted</span>
+                    <span><i class="fa-solid fa-star"></i> ${prop.host?.rating || '4.8'} rating</span>
+                    <span><i class="fa-solid fa-calendar-check"></i> ${prop.host?.stays || 0}+ stays hosted</span>
                   </div>
                 </div>
               </div>
@@ -160,40 +161,53 @@ function loadProperty() {
     </div>
   `;
 
-  // Set min dates
   const today = new Date().toISOString().split('T')[0];
   document.getElementById('w-checkin').min = today;
   document.getElementById('w-checkout').min = today;
 }
 
 function updateWidgetTotal() {
-  const checkin = document.getElementById('w-checkin').value;
+  const checkin  = document.getElementById('w-checkin').value;
   const checkout = document.getElementById('w-checkout').value;
-
   if (!checkin || !checkout || !currentProperty) return;
 
   const nights = Math.max(1, (new Date(checkout) - new Date(checkin)) / 86400000);
   if (nights <= 0) return;
 
-  const price = currentProperty.price;
+  const price    = currentProperty.price;
   const cleaning = Math.round(price * 0.1);
-  const service = Math.round(price * 0.12);
-  const total = price * nights + cleaning + service;
+  const service  = Math.round(price * 0.12);
+  const total    = price * nights + cleaning + service;
 
-  document.getElementById('nights-label').textContent = `${formatPrice(price)} × ${nights} night${nights > 1 ? 's' : ''}`;
-  document.getElementById('nights-total').textContent = formatPrice(price * nights);
-  document.getElementById('grand-total').textContent = formatPrice(total);
+  document.getElementById('nights-label').textContent  = `${formatPrice(price)} × ${nights} night${nights > 1 ? 's' : ''}`;
+  document.getElementById('nights-total').textContent  = formatPrice(price * nights);
+  document.getElementById('grand-total').textContent   = formatPrice(total);
   document.getElementById('widget-breakdown').classList.remove('hidden');
 }
 
 function openBookingModal() {
+  // Require login
+  const user = typeof getCurrentUser === 'function' ? getCurrentUser() : null;
+  if (!user) {
+    window.location.href = 'login.html?redirect=' + encodeURIComponent(window.location.href);
+    return;
+  }
+
   const modal = document.getElementById('booking-modal');
   modal.classList.remove('hidden');
 
-  const checkin = document.getElementById('w-checkin')?.value;
+  const checkin  = document.getElementById('w-checkin')?.value;
   const checkout = document.getElementById('w-checkout')?.value;
-  if (checkin) document.getElementById('b-checkin').value = checkin;
+  if (checkin)  document.getElementById('b-checkin').value  = checkin;
   if (checkout) document.getElementById('b-checkout').value = checkout;
+
+  // Pre-fill user info
+  document.getElementById('b-name').value  = user.name  || '';
+  document.getElementById('b-email').value = user.email || '';
+
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('b-checkin').min  = today;
+  document.getElementById('b-checkout').min = today;
 
   updateBookingSummary();
   document.body.style.overflow = 'hidden';
@@ -205,20 +219,16 @@ function closeModal() {
 }
 
 function updateBookingSummary() {
-  const checkin = document.getElementById('b-checkin').value;
+  const checkin  = document.getElementById('b-checkin').value;
   const checkout = document.getElementById('b-checkout').value;
   const summaryEl = document.getElementById('booking-summary');
+  if (!checkin || !checkout || !currentProperty) { summaryEl.innerHTML = ''; return; }
 
-  if (!checkin || !checkout || !currentProperty) {
-    summaryEl.innerHTML = '';
-    return;
-  }
-
-  const nights = Math.max(1, (new Date(checkout) - new Date(checkin)) / 86400000);
-  const price = currentProperty.price;
+  const nights   = Math.max(1, (new Date(checkout) - new Date(checkin)) / 86400000);
+  const price    = currentProperty.price;
   const cleaning = Math.round(price * 0.1);
-  const service = Math.round(price * 0.12);
-  const total = price * nights + cleaning + service;
+  const service  = Math.round(price * 0.12);
+  const total    = price * nights + cleaning + service;
 
   summaryEl.innerHTML = `
     <div class="sum-row"><span>${formatPrice(price)} × ${nights} night${nights > 1 ? 's' : ''}</span><span>${formatPrice(price * nights)}</span></div>
@@ -230,11 +240,94 @@ function updateBookingSummary() {
 
 function submitBooking(e) {
   e.preventDefault();
+
+  const user = typeof getCurrentUser === 'function' ? getCurrentUser() : null;
+  if (!user) {
+    closeModal();
+    window.location.href = 'login.html?redirect=' + encodeURIComponent(window.location.href);
+    return;
+  }
+
+  const checkin  = document.getElementById('b-checkin').value;
+  const checkout = document.getElementById('b-checkout').value;
+  const guests   = document.getElementById('b-guests').value;
+  const name     = document.getElementById('b-name').value.trim();
+  const email    = document.getElementById('b-email').value.trim();
+
+  if (!checkin || !checkout) {
+    showToast('Please select check-in and check-out dates.', 'error');
+    return;
+  }
+  if (new Date(checkout) <= new Date(checkin)) {
+    showToast('Check-out must be after check-in.', 'error');
+    return;
+  }
+
+  // Availability check
+  if (typeof isAvailable === 'function' && !isAvailable(currentProperty.id, checkin, checkout)) {
+    showToast('Property is not available for the selected dates.', 'error');
+    return;
+  }
+
+  const nights   = Math.max(1, (new Date(checkout) - new Date(checkin)) / 86400000);
+  const price    = currentProperty.price;
+  const cleaning = Math.round(price * 0.1);
+  const service  = Math.round(price * 0.12);
+  const total    = price * nights + cleaning + service;
+
+  const booking = typeof createBooking === 'function' ? createBooking({
+    propertyId:   currentProperty.id,
+    propertyName: currentProperty.title,
+    userId:       user.id,
+    guestName:    name,
+    email,
+    phone:        document.getElementById('b-phone').value,
+    checkin,
+    checkout,
+    guests:       parseInt(guests) || 1,
+    notes:        document.getElementById('b-notes').value,
+    nights,
+    total
+  }) : null;
+
   closeModal();
-  showToast('Booking confirmed! Check your email for details.', 'success');
+  _showBookingConfirmation(booking, checkin, checkout, total);
 }
 
-// Close modal on overlay click
+function _showBookingConfirmation(booking, checkin, checkout, total) {
+  // Remove old banner if any
+  document.getElementById('prop-conf-banner')?.remove();
+
+  const banner = document.createElement('div');
+  banner.id = 'prop-conf-banner';
+  banner.className = 'booking-confirmation';
+  banner.style.cssText = 'margin:20px 0';
+
+  const fmtDate = d => new Date(d).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  const bookingId = booking?.id || 'BK' + Date.now();
+
+  banner.innerHTML = `
+    <div class="booking-confirmation-icon"><i class="fa-solid fa-check"></i></div>
+    <div>
+      <h3>Booking Confirmed!</h3>
+      <p>Your reservation has been submitted. Booking ID: <code>${bookingId}</code></p>
+      <p style="margin-top:6px;font-size:0.85rem;color:#047857">
+        Check-in: <strong>${fmtDate(checkin)}</strong> &nbsp;|&nbsp;
+        Check-out: <strong>${fmtDate(checkout)}</strong> &nbsp;|&nbsp;
+        Total: <strong>$${total.toLocaleString()}</strong>
+      </p>
+      <p style="margin-top:4px;font-size:0.82rem;color:#059669">
+        <i class="fa-solid fa-envelope"></i> A confirmation has been sent to your email.
+      </p>
+    </div>
+  `;
+
+  const detailContainer = document.querySelector('.property-detail .container');
+  if (detailContainer) detailContainer.insertAdjacentElement('afterbegin', banner);
+  banner.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// Modal close on overlay click
 document.getElementById('booking-modal')?.addEventListener('click', (e) => {
   if (e.target === e.currentTarget) closeModal();
 });

@@ -249,3 +249,27 @@ function getPropertyGradient(prop) {
 function formatPrice(price) {
   return '$' + price.toLocaleString();
 }
+
+/* ---- Property localStorage management ---- */
+const PROPS_STORE_KEY = 'stayeasy_properties';
+
+(function initStoredProperties() {
+  if (!localStorage.getItem(PROPS_STORE_KEY)) {
+    localStorage.setItem(PROPS_STORE_KEY, JSON.stringify(properties));
+  }
+})();
+
+function getStoredProperties() {
+  try {
+    const stored = localStorage.getItem(PROPS_STORE_KEY);
+    return stored ? JSON.parse(stored) : properties;
+  } catch (e) { return properties; }
+}
+
+function saveStoredProperties(list) {
+  localStorage.setItem(PROPS_STORE_KEY, JSON.stringify(list));
+}
+
+function getStoredPropertyById(id) {
+  return getStoredProperties().find(p => p.id === parseInt(id));
+}

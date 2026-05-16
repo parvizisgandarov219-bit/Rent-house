@@ -13,7 +13,8 @@ function applyFilters() {
   const maxPrice = parseInt(document.getElementById('filter-price')?.value) || 500;
   const sort = document.getElementById('filter-sort')?.value || 'default';
 
-  let filtered = properties.filter(p => {
+  const allProps = typeof getStoredProperties === 'function' ? getStoredProperties() : properties;
+  let filtered = allProps.filter(p => {
     const matchesLocation = !location || p.title.toLowerCase().includes(location) || p.location.toLowerCase().includes(location);
     const matchesType = !type || p.type === type;
     const matchesGuests = !maxGuests || p.guests <= maxGuests;
